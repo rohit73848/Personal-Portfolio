@@ -1,0 +1,58 @@
+/* Custom Glassmorphism & Canvas Scrollytelling Styles */
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+}
+
+/* Custom Scrollbar */ 
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #090a0f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #6366f1;
+}
+
+/* Canvas Styling */
+#scrolly-canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+}
+
+/* Glassmorphism card subtle glow */
+.glass-glow {
+    position: relative;
+}
+
+.glass-glow::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(6, 182, 212, 0.2), transparent);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.glass-glow:hover::after {
+    opacity: 1;
+}
+
+/* Preloader animation speed */
+#preloader.preloader-hidden {
+    opacity: 0;
+    pointer-events: none;
+}

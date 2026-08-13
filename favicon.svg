@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+    <rect width="64" height="64" rx="18" fill="url(#fav-grad)"/>
+    <!-- Sleek Tech RB Emblem -->
+    <path d="M18 18V46M18 18H30C35 18 38 20.5 38 24.5C38 28.5 35 31 30 31H18M18 31H32C37.5 31 41 33.5 41 38.5C41 43.5 37.5 46 32 46H18" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="19" r="4" fill="#38BDF8"/>
+    <defs>
+        <linearGradient id="fav-grad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#4F46E5"/>
+            <stop offset="1" stop-color="#06B6D4"/>
+        </linearGradient>
+    </defs>
+</svg>

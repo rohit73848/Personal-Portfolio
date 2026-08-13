@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahit Biswas | Creative Frontend Developer & BCA Student</title>
+    <meta name="description" content="Portfolio of Rahit Biswas - Creative Frontend Developer, IGNOU BCA Student, & Sheryians Cohort 2.0 Learner specializing in JavaScript, HTML5, CSS3, & React.js.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#090a0f',
+                        darkCard: 'rgba(18, 20, 29, 0.7)',
+                        brandPrimary: '#6366f1',
+                        brandAccent: '#06b6d4',
+                        brandGlow: '#818cf8',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-darkBg text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+
+    <!-- PRELOADER -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-[#090a0f] flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="relative w-28 h-28 mb-6 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-4 border-indigo-500/20 border-t-indigo-500 animate-spin"></div>
+            <svg class="w-12 h-12 drop-shadow-[0_0_15px_rgba(6,182,212,0.6)]" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="44" height="44" rx="14" fill="url(#rb-preload-grad)"/>
+                <path d="M13 13V31M13 13H22C25.5 13 27.5 14.8 27.5 17.5C27.5 20.2 25.5 22 22 22H13M13 22H23.5C27.5 22 30 24 30 27.5C30 31 27.5 31 23.5 31H13" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="32" cy="14" r="2.5" fill="#38BDF8"/>
+                <defs>
+                    <linearGradient id="rb-preload-grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#4F46E5"/>
+                        <stop offset="1" stop-color="#06B6D4"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <h2 class="font-heading text-xl font-semibold tracking-wider text-slate-200 mb-2">LOADING EXPERIENCE</h2>
+        <div class="w-64 h-2 bg-slate-800 rounded-full overflow-hidden mb-3">
+            <div id="loader-bar" class="h-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-indigo-400 w-0 transition-all duration-150"></div>
+        </div>
+        <p id="loader-text" class="text-xs font-mono text-slate-400">Loading frames (0/75)... 0%</p>
+    </div>
+
+    <!-- GLASS NAVBAR -->
+    <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-6xl">
+        <nav class="bg-slate-900/60 backdrop-blur-xl border border-slate-800/80 rounded-2xl px-6 py-3.5 flex items-center justify-between shadow-2xl shadow-indigo-950/20">
+            <a href="#" class="flex items-center gap-3 group">
+                <svg class="w-10 h-10 group-hover:scale-105 transition-transform duration-300 drop-shadow-[0_0_12px_rgba(99,102,241,0.4)]" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="44" height="44" rx="14" fill="url(#rb-nav-grad)"/>
+                    <rect x="1" y="1" width="42" height="42" rx="13" stroke="white" stroke-opacity="0.15" stroke-width="1"/>
+                    <path d="M13 13V31M13 13H22C25.5 13 27.5 14.8 27.5 17.5C27.5 20.2 25.5 22 22 22H13M13 22H23.5C27.5 22 30 24 30 27.5C30 31 27.5 31 23.5 31H13" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="32" cy="14" r="2.5" fill="#38BDF8"/>
+                    <defs>
+                        <linearGradient id="rb-nav-grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#4F46E5"/>
+                            <stop offset="1" stop-color="#06B6D4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-heading font-bold text-slate-100 group-hover:text-cyan-400 transition-colors text-base tracking-tight">Rahit Biswas</span>
+                    <span class="text-[10px] text-slate-400 uppercase tracking-widest font-mono">Frontend Dev</span>
+                </div>
+            </a>
+
+            <!-- Nav Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#education" class="hover:text-cyan-400 transition-colors">Education</a>
+                <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-cyan-400 transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+            </div>
+
+            <!-- Social Action -->
+            <div class="flex items-center gap-3">
+                <a href="https://github.com/rohit73848" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-slate-800/60 hover:bg-slate-700/80 border border-slate-700/50 text-slate-300 hover:text-white transition-all flex items-center justify-center w-9 h-9">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/rohit-biswas-b226003b3/" target="_blank" rel="noopener noreferrer" class="p-2 rounded-xl bg-slate-800/60 hover:bg-slate-700/80 border border-slate-700/50 text-slate-300 hover:text-cyan-400 transition-all flex items-center justify-center w-9 h-9">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                </a>
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 text-white font-medium text-xs shadow-lg shadow-indigo-500/25 hover:opacity-90 hover:scale-105 transition-all">
+                    <span>Hire Me</span>
+                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- SECTION 1: STICKY SCROLLYTELLING CANVAS CONTAINER (500vh) -->
+    <div id="scrolly-container" class="relative w-full h-[500vh]">
+        <!-- Sticky Canvas Viewport -->
+        <div class="sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center bg-[#090a0f]">
+            <!-- HTML5 Canvas -->
+            <canvas id="scrolly-canvas" class="absolute inset-0 w-full h-full object-cover z-0"></canvas>
+
+            <!-- Radial Dark Overlay Blend -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#090a0f]/80 via-transparent to-[#090a0f] pointer-events-none z-[5]"></div>
+
+            <!-- PARALLAX TEXT OVERLAYS (Z-INDEX 10) -->
+            <div class="relative z-10 w-full max-w-6xl px-6 pointer-events-none">
+                
+                <!-- OVERLAY SECTION 1 (0% - 20%) -->
+                <div id="overlay-1" class="absolute left-6 right-6 top-1/2 -translate-y-1/2 text-center transition-all duration-700 opacity-100 scale-100">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 backdrop-blur-md mb-6">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        <span class="text-xs font-mono font-medium text-indigo-300 tracking-wider uppercase">SCROLL TO EXPERIENCE STORY</span>
+                    </div>
+                    <h1 class="font-heading font-extrabold text-5xl sm:text-7xl lg:text-8xl tracking-tight text-white mb-6 leading-none">
+                        RAHIT <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-cyan-300 to-indigo-300">BISWAS</span>
+                    </h1>
+                    <p class="text-lg sm:text-2xl text-slate-300 max-w-2xl mx-auto font-light leading-relaxed">
+                        Creative Frontend Developer & BCA Student crafting high-performance, interactive web applications.
+                    </p>
+                </div>
+
+                <!-- OVERLAY SECTION 2 (25% - 48%) -->
+                <div id="overlay-2" class="absolute left-6 max-w-xl top-1/2 -translate-y-1/2 transition-all duration-700 opacity-0 translate-y-12">
+                    <div class="p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl shadow-2xl shadow-cyan-950/30">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4">
+                            <i data-lucide="code-2" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mb-4 leading-tight">
+                            Building Real, Functional Experiences.
+                        </h2>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            I don't just follow tutorials — I engineer real-world tools with persistent storage, dynamic state management, and seamless UI/UX.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- OVERLAY SECTION 3 (52% - 75%) -->
+                <div id="overlay-3" class="absolute right-6 max-w-xl top-1/2 -translate-y-1/2 transition-all duration-700 opacity-0 translate-y-12 text-right">
+                    <div class="p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl shadow-2xl shadow-indigo-950/30 text-left">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <h2 class="font-heading font-bold text-3xl sm:text-4xl text-white mb-4 leading-tight">
+                            Obsessed with Core Fundamentals.
+                        </h2>
+                        <p class="text-slate-300 text-base leading-relaxed mb-4">
+                            Deeply mastering Vanilla JS, Asynchronous Promises, Callbacks, and DOM Architecture — currently transitioning into modern React.js.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 text-xs font-mono rounded-lg bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">IGNOU BCA</span>
+                            <span class="px-3 py-1 text-xs font-mono rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Sheryians Cohort 2.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVERLAY SECTION 4 (80% - 100%) -->
+                <div id="overlay-4" class="absolute left-6 right-6 top-1/2 -translate-y-1/2 text-center transition-all duration-700 opacity-0 translate-y-12">
+                    <h2 class="font-heading font-extrabold text-4xl sm:text-6xl text-white mb-6">
+                        Ready to Explore My Journey?
+                    </h2>
+                    <p class="text-slate-400 text-lg max-w-md mx-auto mb-8">
+                        Keep scrolling to view my educational background, technical stack, and live project demos.
+                    </p>
+                    <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-slate-800/80 border border-slate-700/80 backdrop-blur-md text-cyan-400 font-mono text-sm">
+                        <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce"></i>
+                        <span>SCROLL DOWN FOR PORTFOLIO DETAILS</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- SCROLL PROGRESS INDICATOR BAR -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 bg-slate-900/80 backdrop-blur-md border border-slate-800 px-4 py-2 rounded-full">
+                <span class="text-xs font-mono text-slate-400">FRAME <span id="frame-num" class="text-cyan-400 font-bold">001</span> / 120</span>
+                <div class="w-24 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="scroll-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 w-0 transition-all duration-100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN PAGE CONTENT (BELOW CANVAS) -->
+    <main class="relative z-20 bg-[#090a0f] pt-12 pb-24 px-6">
+        <div class="max-w-6xl mx-auto space-y-32">
+
+            <!-- ABOUT ME & HIGHLIGHTS -->
+            <section id="about" class="relative scroll-mt-28">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold uppercase tracking-wider">
+                            <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                            <span>ABOUT ME</span>
+                        </div>
+                        <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                            Driven by curiosity, fueled by <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">clean code</span>.
+                        </h2>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-light">
+                            I'm <strong class="text-white font-semibold">Rahit Biswas</strong>, a 19-year-old BCA student at IGNOU with an unyielding passion for frontend engineering. Instead of just copying tutorials, I focus on building real, fully functional web tools with clean architecture and responsive UI/UX.
+                        </p>
+                        <p class="text-slate-400 text-base leading-relaxed">
+                            Currently strengthening my core JavaScript foundations (Callbacks, Promises, Async logic) through <span class="text-indigo-300 font-medium">Sheryians Coding School (Cohort 2.0)</span> and preparing for entry-level / internship opportunities in frontend development.
+                        </p>
+                        
+                        <!-- Quick Stats Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                            <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                                <span class="block font-heading font-extrabold text-3xl text-indigo-400 mb-1">19</span>
+                                <span class="text-xs text-slate-400 font-mono">Years Old</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+                                <span class="block font-heading font-extrabold text-3xl text-cyan-400 mb-1">3+</span>
+                                <span class="text-xs text-slate-400 font-mono">Live Projects</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80 col-span-2 sm:col-span-1">
+                                <span class="block font-heading font-extrabold text-3xl text-indigo-400 mb-1">BCA</span>
+                                <span class="text-xs text-slate-400 font-mono">IGNOU Student</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Card -->
+                    <div class="lg:col-span-5">
+                        <div class="relative p-8 rounded-3xl bg-gradient-to-b from-slate-900/90 to-slate-900/50 border border-slate-800/80 backdrop-blur-xl shadow-2xl space-y-6">
+                            <div class="flex items-center gap-4">
+                                <svg class="w-14 h-14 drop-shadow-[0_0_15px_rgba(99,102,241,0.3)]" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="44" height="44" rx="14" fill="url(#rb-card-grad)"/>
+                                    <path d="M13 13V31M13 13H22C25.5 13 27.5 14.8 27.5 17.5C27.5 20.2 25.5 22 22 22H13M13 22H23.5C27.5 22 30 24 30 27.5C30 31 27.5 31 23.5 31H13" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <circle cx="32" cy="14" r="2.5" fill="#38BDF8"/>
+                                    <defs>
+                                        <linearGradient id="rb-card-grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#4F46E5"/>
+                                            <stop offset="1" stop-color="#06B6D4"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                                <div>
+                                    <h3 class="font-heading font-bold text-xl text-white">Rahit Biswas</h3>
+                                    <p class="text-xs text-slate-400 font-mono">West Bengal, India 🇮🇳</p>
+                                </div>
+                            </div>
+                            <div class="space-y-3 pt-2 text-sm text-slate-300 border-t border-slate-800/80">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500 font-mono text-xs">Location</span>
+                                    <span class="font-medium">Purba Gopalpur, Katwa</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500 font-mono text-xs">Status</span>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-mono">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                        Available for Hire
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-500 font-mono text-xs">Email</span>
+                                    <a href="mailto:rohit.noni2006@gmail.com" class="text-indigo-400 hover:underline font-mono text-xs">rohit.noni2006@gmail.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EDUCATION TIMELINE -->
+            <section id="education" class="relative scroll-mt-28">
+                <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-mono font-semibold uppercase tracking-wider">
+                        <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                        <span>ACADEMIC JOURNEY</span>
+                    </div>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                        Education & Training
+                    </h2>
+                </div>
+
+                <div class="relative border-l-2 border-slate-800 ml-4 sm:ml-32 space-y-12">
+                    
+                    <!-- Timeline item 1: BCA -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-slate-950 group-hover:scale-125 transition-transform duration-300"></div>
+                        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl hover:border-indigo-500/40 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 font-mono text-xs font-semibold">July 2026 - Present</span>
+                                <span class="text-xs text-slate-400 font-mono">Study Center: Durgapur Women's College</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white mb-1">Bachelor of Computer Applications (BCA_NEW)</h3>
+                            <p class="text-slate-400 text-sm">Indira Gandhi National Open University (IGNOU)</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline item 2: Sheryians Coding School -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-500 ring-4 ring-slate-950 group-hover:scale-125 transition-transform duration-300"></div>
+                        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl hover:border-cyan-500/40 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-semibold">May 9, 2026 - Present</span>
+                                <span class="text-xs text-cyan-300 font-mono">Cohort 2.0</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white mb-1">Sheryians Coding School</h3>
+                            <p class="text-slate-400 text-sm">Intensive Web Development Bootcamp focusing on modern JS, Async logic, DOM, & React.</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline item 3: Higher Secondary -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-600 ring-4 ring-slate-950 group-hover:scale-125 transition-transform duration-300"></div>
+                        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl hover:border-slate-700 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 font-mono text-xs">Completed 2025</span>
+                                <span class="text-xs text-slate-400 font-mono">Score: 58%</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white mb-1">Higher Secondary (Class 12)</h3>
+                            <p class="text-slate-400 text-sm">WBCHSE Board Examination</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline item 4: Secondary -->
+                    <div class="relative pl-8 group">
+                        <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-700 ring-4 ring-slate-950 group-hover:scale-125 transition-transform duration-300"></div>
+                        <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl hover:border-slate-700 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-400 font-mono text-xs">Completed 2023</span>
+                                <span class="text-xs text-slate-400 font-mono">Score: 46%</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-white mb-1">Secondary Examination (Class 10)</h3>
+                            <p class="text-slate-400 text-sm">WBBSE Board Examination</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- TECHNICAL SKILLS -->
+            <section id="skills" class="relative scroll-mt-28">
+                <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold uppercase tracking-wider">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                        <span>TECH MATRIX</span>
+                    </div>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                        Skills & Competencies
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Skill Card 1: JS -->
+                    <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 backdrop-blur-xl transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="file-json" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-2">JavaScript (ES6+)</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">DOM Manipulation, Event Delegation, LocalStorage persistence, Array Methods, Callbacks & Promises.</p>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-400 w-[85%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 2: HTML/CSS -->
+                    <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 backdrop-blur-xl transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="layout" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-2">HTML5 & CSS3</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Semantic markup, Flexbox, CSS Grid, Responsive Design, CSS Animations & Custom Design Systems.</p>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-cyan-400 w-[90%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 3: React.js -->
+                    <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/40 backdrop-blur-xl transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="atom" class="w-6 h-6"></i>
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-heading font-bold text-xl text-white">React.js</h3>
+                            <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-mono text-[10px]">Learning</span>
+                        </div>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">JSX Syntax, Component Architecture, State Management, Hooks (useState, useEffect).</p>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-indigo-400 w-[60%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 4: Git & GitHub -->
+                    <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 backdrop-blur-xl transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="git-branch" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-2">Git & GitHub</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Version Control, Commit Workflows, Branching, and GitHub Pages Deployment.</p>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-purple-400 w-[80%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 5: Responsive Design -->
+                    <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-emerald-500/40 backdrop-blur-xl transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-2">UI/UX & Mobile First</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Fluid layouts, mobile-first design, accessibility, and high contrast dark themes.</p>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-400 w-[88%]"></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 6: Problem Solving -->
+                    <div class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-rose-500/40 backdrop-blur-xl transition-all duration-300 group">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="terminal" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-white mb-2">Debugging & Logic</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed mb-4">Browser DevTools inspection, Console debugging, step-by-step logic tracing.</p>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-400 w-[82%]"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FEATURED PROJECTS GRID -->
+            <section id="projects" class="relative scroll-mt-28">
+                <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-mono font-semibold uppercase tracking-wider">
+                        <i data-lucide="folder-git-2" class="w-3.5 h-3.5"></i>
+                        <span>CASE STUDIES</span>
+                    </div>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+                        Featured Projects
+                    </h2>
+                    <p class="text-slate-400 text-base">Real applications built from scratch with focus on state management and UI responsiveness.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project Card 1: To-Do App -->
+                    <div class="group relative rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/50 backdrop-blur-xl overflow-hidden transition-all duration-500 flex flex-col justify-between hover:-translate-y-2">
+                        <div class="p-8 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 font-mono text-xs">Vanilla JS</span>
+                                <i data-lucide="check-square" class="w-5 h-5 text-indigo-400"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors">
+                                To-Do List Web App
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Feature-packed task management app with persistent `localStorage` saving, task analytics, filter states, and empty states.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">HTML5</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">CSS3</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">LocalStorage</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-950/40 border-t border-slate-800/80 flex items-center justify-between">
+                            <a href="https://github.com/rohit73848/todo-web-app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>Code Repo</span>
+                            </a>
+                            <a href="https://rohit73848.github.io/todo-web-app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs shadow-lg shadow-indigo-500/20 transition-all">
+                                <span>Live Demo</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2: Interactive Quiz -->
+                    <div class="group relative rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 backdrop-blur-xl overflow-hidden transition-all duration-500 flex flex-col justify-between hover:-translate-y-2">
+                        <div class="p-8 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs">Interactive UI</span>
+                                <i data-lucide="help-circle" class="w-5 h-5 text-cyan-400"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors">
+                                Interactive Quiz App
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                Dynamic 15-question quiz engine featuring instant answer validation, answer locking, progress indicator dots, and detailed post-quiz review mode.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">DOM Manipulation</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Event Delegation</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-950/40 border-t border-slate-800/80 flex items-center justify-between">
+                            <a href="https://github.com/rohit73848/interactive-quiz-app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>Code Repo</span>
+                            </a>
+                            <a href="https://rohit73848.github.io/interactive-quiz-app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-xs shadow-lg shadow-cyan-500/20 transition-all">
+                                <span>Live Demo</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3: Productivity Dashboard -->
+                    <div class="group relative rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/50 backdrop-blur-xl overflow-hidden transition-all duration-500 flex flex-col justify-between hover:-translate-y-2">
+                        <div class="p-8 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 font-mono text-xs">New Project</span>
+                                <i data-lucide="layout-dashboard" class="w-5 h-5 text-indigo-400"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors">
+                                Productivity Dashboard
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed">
+                                All-in-one productivity suite combining workspace widgets, task management, focus timer, and personalized layout configuration.
+                            </p>
+                            <div class="flex flex-wrap gap-2 pt-2">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">JS ES6+</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Dashboard Architecture</span>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Async API</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-950/40 border-t border-slate-800/80 flex items-center justify-between">
+                            <a href="https://github.com/rohit73848/productivity-dashboard" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                <span>Code Repo</span>
+                            </a>
+                            <a href="https://rohit73848.github.io/productivity-dashboard/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs shadow-lg shadow-indigo-500/20 transition-all">
+                                <span>Live Demo</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact" class="relative scroll-mt-28">
+                <div class="relative p-10 sm:p-16 rounded-3xl bg-gradient-to-br from-indigo-950/40 via-slate-900/80 to-slate-900/90 border border-slate-800/80 backdrop-blur-2xl shadow-2xl overflow-hidden">
+                    <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -left-20 -top-20 w-80 h-80 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div class="space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-semibold uppercase tracking-wider">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                <span>LET'S CONNECT</span>
+                            </div>
+                            <h2 class="font-heading font-extrabold text-4xl sm:text-6xl text-white tracking-tight leading-tight">
+                                Let's build something <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">extraordinary</span> together.
+                            </h2>
+                            <p class="text-slate-300 text-base leading-relaxed">
+                                I am actively looking for internship and entry-level Frontend Developer roles where I can contribute to real products and learn alongside experienced engineers.
+                            </p>
+                            
+                            <div class="flex flex-col gap-3 pt-2">
+                                <a href="mailto:rohit.noni2006@gmail.com" class="inline-flex items-center gap-3 text-lg font-mono text-cyan-400 hover:text-cyan-300 transition-colors">
+                                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center">
+                                        <i data-lucide="mail" class="w-5 h-5"></i>
+                                    </div>
+                                    <span>rohit.noni2006@gmail.com</span>
+                                </a>
+                                <div class="inline-flex items-center gap-3 text-sm text-slate-400 font-mono">
+                                    <div class="w-10 h-10 rounded-xl bg-slate-800/60 border border-slate-700/50 flex items-center justify-center text-slate-300">
+                                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                    </div>
+                                    <span>Purba Gopalpur, Katwa, West Bengal, India</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Direct Social Buttons -->
+                        <div class="flex flex-col gap-4">
+                            <a href="mailto:rohit.noni2006@gmail.com" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-cyan-600 hover:opacity-95 text-white font-heading font-bold text-lg flex items-center justify-center gap-3 shadow-xl shadow-indigo-500/25 transition-all hover:scale-[1.02]">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                                <span>Send Direct Email</span>
+                            </a>
+                            <div class="grid grid-cols-3 gap-3">
+                                <a href="https://github.com/rohit73848" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-800/60 hover:bg-slate-700/80 border border-slate-700/60 text-slate-200 hover:text-white flex flex-col items-center gap-2 transition-all group">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current text-slate-300 group-hover:text-white transition-colors" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                                    <span class="text-xs font-mono">GitHub</span>
+                                </a>
+                                <a href="https://www.linkedin.com/in/rohit-biswas-b226003b3/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-800/60 hover:bg-slate-700/80 border border-slate-700/60 text-slate-200 hover:text-cyan-400 flex flex-col items-center gap-2 transition-all group">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current text-slate-300 group-hover:text-cyan-400 transition-colors" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                                    <span class="text-xs font-mono">LinkedIn</span>
+                                </a>
+                                <a href="https://www.instagram.com/rahit._official/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-slate-800/60 hover:bg-slate-700/80 border border-slate-700/60 text-slate-200 hover:text-pink-400 flex flex-col items-center gap-2 transition-all group">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 fill-current text-slate-300 group-hover:text-pink-400 transition-colors" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                    <span class="text-xs font-mono">Instagram</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-900 bg-[#06070a] py-8 px-6 text-center text-xs font-mono text-slate-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Rahit Biswas. Designed & Built with Antigravity AI.</p>
+            <div class="flex items-center gap-4">
+                <a href="#scrolly-container" class="hover:text-cyan-400 transition-colors">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
