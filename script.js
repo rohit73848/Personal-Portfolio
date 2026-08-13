@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
         window.lucide.createIcons();
     } 
 
-    const TOTAL_FRAMES = 120;
+    const TOTAL_FRAMES = 75;
     const images = [];
     let loadedCount = 0;
     let currentFrameIndex = 0;
@@ -78,10 +78,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Preloader Logic for 120 PNG Frames
     function preloadImages() {
         for (let i = 0; i < TOTAL_FRAMES; i++) {
-            const formattedIndex = String(i).padStart(3, '0');
+            const formattedIndex = String(i).padStart(2, '0');
             const img = new Image();
             // Path pointing to sequance folder in D:\Protfolio
-            img.src = `sequance/frame_${formattedIndex}_delay-0.042s.png`;
+            img.src = `frames-img/frame_${formattedIndex}_delay-0.067s.png`;
 
             img.onload = () => {
                 loadedCount++;
