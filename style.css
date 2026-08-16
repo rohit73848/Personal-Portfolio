@@ -56,3 +56,24 @@ html {
     opacity: 0;
     pointer-events: none;
 }
+/* Project Carousel */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: #334155;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.carousel-dot.active {
+    width: 24px;
+    background: linear-gradient(90deg, #6366f1, #06b6d4);
+}

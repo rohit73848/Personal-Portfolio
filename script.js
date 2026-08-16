@@ -233,3 +233,56 @@ document.addEventListener('DOMContentLoaded', () => {
     // Kickoff Preloading
     preloadImages();
 });
+// Projects Carousel
+(function () {
+    const track = document.getElementById('projects-carousel');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const dotsWrap = document.getElementById('carousel-dots');
+    if (!track) return;
+
+    const cards = Array.from(track.querySelectorAll('.carousel-card'));
+
+    // Build dots
+    cards.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Go to project ${i + 1}`);
+        dot.addEventListener('click', () => {
+            cards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+        dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.children);
+
+    function updateActiveDot() {
+        const trackCenter = track.scrollLeft + track.clientWidth / 2;
+        let closestIndex = 0;
+        let closestDist = Infinity;
+        cards.forEach((card, i) => {
+            const cardCenter = card.offsetLeft + card.clientWidth / 2;
+            const dist = Math.abs(cardCenter - trackCenter);
+            if (dist < closestDist) {
+                closestDist = dist;
+                closestIndex = i;
+            }
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === closestIndex));
+    }
+
+    let scrollTimeout;
+    track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(updateActiveDot, 80);
+    }, { passive: true });
+
+    prevBtn?.addEventListener('click', () => {
+        track.scrollBy({ left: -(cards[0].clientWidth + 24), behavior: 'smooth' });
+    });
+    nextBtn?.addEventListener('click', () => {
+        track.scrollBy({ left: cards[0].clientWidth + 24, behavior: 'smooth' });
+    });
+
+    window.addEventListener('resize', () => updateActiveDot());
+    updateActiveDot();
+})();
