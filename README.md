@@ -2,7 +2,7 @@
 
 A creative, single-page developer portfolio featuring a **canvas-based scrollytelling hero section** — a scroll-scrubbed image sequence (75 frames) blended with parallax text overlays — followed by About, Education, Skills, Projects, and Contact sections.
 
-🔗 **Live Demo:** [](https://rohit73848.github.io/Personal-Portfolio/)
+🔗 **Live Demo:** [https://rohit73848.github.io/Personal-Portfolio/](https://rohit73848.github.io/Personal-Portfolio/)
 📧 **Contact:** rohit.noni2006@gmail.com
 
 ---
