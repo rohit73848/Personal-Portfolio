@@ -243,6 +243,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const cards = Array.from(track.querySelectorAll('.carousel-card'));
 
+    // Dynamic Live Projects Counter
+    const liveProjectsCountEl = document.getElementById('live-projects-count');
+    if (liveProjectsCountEl && cards.length > 0) {
+        liveProjectsCountEl.textContent = `${cards.length}+`;
+    }
+
     // Build dots
     cards.forEach((_, i) => {
         const dot = document.createElement('button');

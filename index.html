@@ -447,8 +447,9 @@
                   class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80"
                 >
                   <span
+                    id="live-projects-count"
                     class="block font-heading font-extrabold text-3xl text-cyan-400 mb-1"
-                    >3+</span
+                    >4+</span
                   >
                   <span class="text-xs text-slate-400 font-mono"
                     >Live Projects</span
@@ -819,7 +820,51 @@
               </div>
             </div>
 
-            <!-- Skill Card 6: Problem Solving -->
+            <!-- Skill Card 6: Tailwind CSS -->
+            <div
+              class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-teal-500/40 backdrop-blur-xl transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400 mb-4 group-hover:scale-110 transition-transform"
+              >
+                <i data-lucide="wind" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-white mb-2">
+                Tailwind CSS
+              </h3>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                Utility-first styling, responsive breakpoints, dark mode variants, custom design tokens, and clean component architecture.
+              </p>
+              <div
+                class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"
+              >
+                <div class="h-full bg-teal-400 w-[92%]"></div>
+              </div>
+            </div>
+
+            <!-- Skill Card 7: SCSS / SASS -->
+            <div
+              class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-pink-500/40 backdrop-blur-xl transition-all duration-300 group"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-center text-pink-400 mb-4 group-hover:scale-110 transition-transform"
+              >
+                <i data-lucide="file-code-2" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-heading font-bold text-xl text-white mb-2">
+                SCSS / SASS
+              </h3>
+              <p class="text-slate-400 text-xs leading-relaxed mb-4">
+                CSS pre-processing, nested selectors, variables, mixins, partials, functions, and modular stylesheet structure.
+              </p>
+              <div
+                class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"
+              >
+                <div class="h-full bg-pink-400 w-[88%]"></div>
+              </div>
+            </div>
+
+            <!-- Skill Card 8: Problem Solving -->
             <div
               class="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-rose-500/40 backdrop-blur-xl transition-all duration-300 group"
             >
@@ -898,7 +943,37 @@
             </div>
         </div>
 
-        <!-- Card 2: To-Do List Web App -->
+        <!-- Card 2: Image Editor -->
+        <div class="carousel-card snap-center shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+            <div class="group relative rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 backdrop-blur-xl overflow-hidden transition-all duration-500 flex flex-col justify-between h-full">
+                <div class="p-8 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs">Web App</span>
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5 text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors">Image Editor</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">A feature-rich browser-based image editor with real-time filters, adjustments, transformations (rotate, flip), drag & drop upload, and high-quality image export.</p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">HTML5 Canvas</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">CSS3</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">JavaScript</span>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">DOM Manipulation</span>
+                    </div>
+                </div>
+                <div class="p-6 bg-slate-950/40 border-t border-slate-800/80 flex items-center justify-between">
+                    <a href="https://github.com/rohit73848/image-editor" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        <span>Code Repo</span>
+                    </a>
+                    <a href="https://rohit73848.github.io/image-editor/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-xs shadow-lg shadow-cyan-500/20 transition-all">
+                        <span>Live Demo</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: To-Do List Web App -->
         <div class="carousel-card snap-center shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
             <div class="group relative rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/50 backdrop-blur-xl overflow-hidden transition-all duration-500 flex flex-col justify-between h-full">
                 <div class="p-8 space-y-4">
@@ -928,7 +1003,7 @@
             </div>
         </div>
 
-        <!-- Card 3: Interactive Quiz App -->
+        <!-- Card 4: Interactive Quiz App -->
         <div class="carousel-card snap-center shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
             <div class="group relative rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/50 backdrop-blur-xl overflow-hidden transition-all duration-500 flex flex-col justify-between h-full">
                 <div class="p-8 space-y-4">
@@ -950,35 +1025,6 @@
                         <span>Code Repo</span>
                     </a>
                     <a href="https://rohit73848.github.io/interactive-quiz-app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-xs shadow-lg shadow-cyan-500/20 transition-all">
-                        <span>Live Demo</span>
-                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card 4: Productivity Dashboard -->
-        <div class="carousel-card snap-center shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
-            <div class="group relative rounded-3xl bg-slate-900/60 border border-slate-800/80 hover:border-indigo-500/50 backdrop-blur-xl overflow-hidden transition-all duration-500 flex flex-col justify-between h-full">
-                <div class="p-8 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 font-mono text-xs">New Project</span>
-                        <i data-lucide="layout-dashboard" class="w-5 h-5 text-indigo-400"></i>
-                    </div>
-                    <h3 class="font-heading font-bold text-2xl text-white group-hover:text-cyan-400 transition-colors">Productivity Dashboard</h3>
-                    <p class="text-slate-300 text-sm leading-relaxed">All-in-one productivity suite combining workspace widgets, task management, focus timer, and personalized layout configuration.</p>
-                    <div class="flex flex-wrap gap-2 pt-2">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">JS ES6+</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Dashboard Architecture</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-mono">Async API</span>
-                    </div>
-                </div>
-                <div class="p-6 bg-slate-950/40 border-t border-slate-800/80 flex items-center justify-between">
-                    <a href="https://github.com/rohit73848/productivity-dashboard" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-white transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                        <span>Code Repo</span>
-                    </a>
-                    <a href="https://rohit73848.github.io/productivity-dashboard/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs shadow-lg shadow-indigo-500/20 transition-all">
                         <span>Live Demo</span>
                         <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
